@@ -1,0 +1,14 @@
+# Salidas de compilación
+build/
+dist/
+target/
+
+# Configuración local de NetBeans / IDEs
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
