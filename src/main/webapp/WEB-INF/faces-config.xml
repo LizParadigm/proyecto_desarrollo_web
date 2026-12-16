@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Configuración de Jakarta Faces 4.0.
+    La aplicación original no tenía faces-config.xml: usa navegación implícita
+    (el outcome de una acción es el nombre de la vista) y validadores anotados
+    con @FacesValidator, así que no hace falta declarar reglas aquí.
+-->
+<faces-config version="4.0"
+              xmlns="https://jakarta.ee/xml/ns/jakartaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_0.xsd">
+</faces-config>

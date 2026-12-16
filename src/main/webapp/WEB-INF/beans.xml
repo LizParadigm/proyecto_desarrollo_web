@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Activa CDI en la aplicación. Con bean-discovery-mode="annotated"
+    solo se registran como beans las clases con anotación de ámbito
+    (@RequestScoped, @SessionScoped...), es decir, los 4 beans de modelo.jbs.
+-->
+<beans version="4.0"
+       xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="annotated">
+</beans>
