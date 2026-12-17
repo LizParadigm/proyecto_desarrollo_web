@@ -35,7 +35,7 @@ public final class AccesoDatos {
 		
         try 
 		{
-            Class.forName ("org.postgresql.Driver").newInstance();
+            Class.forName("org.postgresql.Driver");
             oConexion = DriverManager.getConnection(sUrl, sUsr, sPwd);
         } catch(SQLException e) {
             throw e;
@@ -50,15 +50,6 @@ public final class AccesoDatos {
         oConexion.close();
     }
 
-    /**
-     * Código que se ejecuta cuando este objeto es colectado.
-     */
-    @Override
-    public void finalize() throws Exception{
-        oConexion.close();
-        oConexion = null;
-    }
-        
     /**
      * Realiza una consulta a la base de datos y retorna un vector de resultados.
      */
@@ -150,7 +141,7 @@ public final class AccesoDatos {
 
                 switch (rsmd.getColumnType(i)) {
                 case Types.REAL:
-                    vrsettmp.addElement(new Float(rset.getFloat(i)));
+                    vrsettmp.addElement(Float.valueOf(rset.getFloat(i)));
                     break;
                 case Types.CHAR:
                 case Types.VARCHAR:
@@ -158,16 +149,16 @@ public final class AccesoDatos {
                     vrsettmp.addElement(varchar);
                     break;
                 case Types.INTEGER:
-                    vrsettmp.addElement(new Long(rset.getLong(i)));
+                    vrsettmp.addElement(Long.valueOf(rset.getLong(i)));
                     break;
                 case Types.SMALLINT:
-                    vrsettmp.addElement(new Integer(rset.getInt(i)));             
+                    vrsettmp.addElement(Integer.valueOf(rset.getInt(i)));             
                     break;
                 case Types.BIGINT:
                 case Types.NUMERIC:
                 case Types.DECIMAL:
                 case Types.DOUBLE:
-                    vrsettmp.addElement(new Double(rset.getDouble(i)));
+                    vrsettmp.addElement(Double.valueOf(rset.getDouble(i)));
                     break;
                 case Types.DATE:
                 case Types.TIME:
