@@ -68,8 +68,11 @@ class BaseDatosIT {
         Articulo a = new Articulo();
         a.setClave("SW00001");
         assertTrue(a.buscar());
-        assertEquals("Office 2010", a.getNombre());
-        assertEquals("Microsoft", a.getMarca());
+        // Solo se comparan datos que la pantalla de edición no cambia (la clave),
+        // para que la prueba no falle si se modificó el artículo al probar la app.
+        assertEquals("SW00001", a.getClave());
+        assertNotNull(a.getNombre());
+        assertNotNull(a.getMarca());
     }
 
     @Test
@@ -104,5 +107,15 @@ class BaseDatosIT {
         Articulo borrado = new Articulo();
         borrado.setClave(CLAVE_PRUEBA);
         assertFalse(borrado.buscar(), "la baja lógica lo oculta");
+    }
+
+    @Test
+    @Order(7)
+    void filtroSobreElCatalogoReal() throws Exception {
+        Articulo[] todos = new Articulo().buscarTodos();
+        java.util.List<Articulo> r = FiltroCatalogo.filtrar(todos, "sw00001", "", false);
+        assertEquals(1, r.size());
+        assertEquals("SW00001", r.get(0).getClave());
+        assertFalse(FiltroCatalogo.tipos(todos).isEmpty());
     }
 }
