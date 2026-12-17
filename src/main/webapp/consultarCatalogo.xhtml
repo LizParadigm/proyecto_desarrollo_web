@@ -14,6 +14,39 @@
                 <p><h:outputText value="&nbsp;"/></p>
                 <p><br/><br/></p>
                 <div style="height:8px"></div>
+                <!-- Fase 3: filtro y paginación del catálogo -->
+                <h:form id="filtro">
+                    <h:panelGrid columns="4" styleClass="filtroCatalogo">
+                        <h:outputLabel value="Buscar:" for="txtTexto"/>
+                        <h:inputText class="fondo2" id="txtTexto" value="#{oConsArticulos.texto}"/>
+                        <h:outputLabel value="Categor&iacute;a:" for="cbTipo"/>
+                        <h:selectOneMenu id="cbTipo" value="#{oConsArticulos.tipo}">
+                            <f:selectItem itemValue="" itemLabel="Todas"/>
+                            <f:selectItems value="#{oConsArticulos.tipos}"/>
+                        </h:selectOneMenu>
+                        <h:outputLabel value="Por p&aacute;gina:" for="cbTam"/>
+                        <h:selectOneMenu id="cbTam" value="#{oConsArticulos.tamPagina}">
+                            <f:selectItems value="#{oConsArticulos.tamanios}"/>
+                        </h:selectOneMenu>
+                        <h:panelGroup>
+                            <h:selectBooleanCheckbox id="chkDisponibles" value="#{oConsArticulos.soloDisponibles}"/>
+                            <h:outputLabel value="S&oacute;lo disponibles" for="chkDisponibles"/>
+                        </h:panelGroup>
+                        <h:panelGroup>
+                            <h:commandButton class="submit2" value="Filtrar" action="#{oConsArticulos.filtrar}"/>
+                            <h:commandButton class="submit2" value="Limpiar" action="#{oConsArticulos.limpiar}"/>
+                        </h:panelGroup>
+                    </h:panelGrid>
+                    <h:panelGroup layout="block" styleClass="paginacion">
+                        <h:commandButton class="submit2" value="&lt;&lt;" action="#{oConsArticulos.primera}" disabled="#{!oConsArticulos.hayAnterior}"/>
+                        <h:commandButton class="submit2" value="&lt;" action="#{oConsArticulos.anterior}" disabled="#{!oConsArticulos.hayAnterior}"/>
+                        <h:outputText value=" P&aacute;gina #{oConsArticulos.pagina} de #{oConsArticulos.totalPaginas} (#{oConsArticulos.total} art&iacute;culos) "/>
+                        <h:commandButton class="submit2" value="&gt;" action="#{oConsArticulos.siguiente}" disabled="#{!oConsArticulos.haySiguiente}"/>
+                        <h:commandButton class="submit2" value="&gt;&gt;" action="#{oConsArticulos.ultima}" disabled="#{!oConsArticulos.haySiguiente}"/>
+                    </h:panelGroup>
+                    <h:outputText value="No hay art&iacute;culos que coincidan con el filtro." rendered="#{oConsArticulos.total == 0}" style="color:red"/>
+                </h:form>
+                <div style="height:8px"></div>
                 <h:form id="articulos">
                     <h:dataTable value="#{oConsArticulos.lista}" var="oArt" border="1" width="650px" styleClass="tablaCreada">
                         <h:column>
