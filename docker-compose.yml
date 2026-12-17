@@ -1,0 +1,22 @@
+# Base de datos PostgreSQL de la aplicación (tiendasw) en Docker.
+# Uso:   docker compose up -d      (crea la BD y carga los datos la primera vez)
+#        docker compose down -v    (la borra por completo para empezar de cero)
+# La app se conecta a localhost:5432/tiendasw con usrtiendasw/usrtiendasw (ver AccesoDatos).
+services:
+  db:
+    image: postgres:16
+    container_name: tiendasw-db
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tiendasw
+      # Igual que el script original: CREATE DATABASE tiendasw ENCODING = 'LATIN1'
+      POSTGRES_INITDB_ARGS: "--encoding=LATIN1 --locale=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./script:/scripts:ro
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+      - tiendasw-datos:/var/lib/postgresql/data
+
+volumes:
+  tiendasw-datos:
